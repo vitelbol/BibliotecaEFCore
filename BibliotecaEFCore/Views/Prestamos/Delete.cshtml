@@ -1,0 +1,16 @@
+﻿@model BibliotecaEFCore.Models.Prestamo
+<h2>Eliminar Prestamos</h2>
+<p>¡Deseas eliminar este registro?</p>
+<div class="mb-3">
+    <strong>Usuario:</strong> @Model.Usuario?.Nombre
+    <br />
+    <strong>Libro:</strong> @Model.Libro?.Titulo
+    <br />
+    <strong>Fecha Prestamo:</strong> @Model.FechaPrestamo.ToShortDateString()
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-primary">Eliminar</button>
+    <a class="btn btn-secondary" href="/Prestamos">Volver</a>
+</form>
+

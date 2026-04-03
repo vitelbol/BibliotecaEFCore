@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BibliotecaEFCore.Models.Prestamo>
+<h2>Prestamos</h2>
+<a class="btn btn-primary mb-3" href="/Prestamos/Create">Registrar Prestamo</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Libro</th>
+            <th>Fecha Prestamo</th>
+            <th>Fecha Devolucion</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var prestamo in Model)
+            {
+                <tr>
+                    <td>@prestamo.Id</td>
+                    <td>@prestamo.Usuario?.Nombre</td>
+                    <td>@prestamo.Libro?.Titulo</td>
+                    <td>@prestamo.FechaPrestamo.ToShortDateString()</td>
+                    <td>@(prestamo.FechaDevolucion?.ToShortDateString() ?? "Pendiente")</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Prestamos/Edit/@prestamo.Id">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="/Prestamos/Delete/@prestamo.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <td>No hay prestamos</td>
+        }
+
+    </tbody>
+</table>

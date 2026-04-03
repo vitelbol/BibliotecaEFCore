@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Biblioteca Digital - Proyecto EF Core";
+}
+
+<div class="container py-2">
+    <!--Hero Section-->
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold text-primary">Proyecto Biblioteca con ASP.NET Core y EF Core</h1>
+            <p class="col-md-8 fs-5 mt-3">
+                Este proyecto demuestra como construir un sistema real usando relaciones 1-1, 1-N y N - N con Entity FrameWorks.
+                Incluye gestion completa de autores, categorias, libros, usuarios, tarjetas y prestamos.
+            </p>
+            <a class="btn btn-primary btn-lg mt-3 " href="/Libros">Explorar libros</a>
+        </div>
+    </div>
+    <!--Features section-->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Relaciones en EF Core</h5>
+                    <p class="card-text">
+                        El proyecto implementa relaciones 1-1, 1-N y N-N con modelos reales y consultas optimizadas
+                        <span class="fw-bold">Include</span> y <span class="fw-bold">ThenInclude</span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="/Autores" class="btn btn-outline-primary">Ver Autores</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Gestion de libros</h5>
+                    <p class="card-text">
+                        Crea, edita y organiza libros con su autor y categorias usando relaciones muchos a muchos 
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="/Libros" class="btn btn-outline-primary">Ver Libros</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Prestamos y Usuarios</h5>
+                    <p class="card-text">
+                        Sistema funcional para administrar usuarios, sus tarjetas de biblioteca y el historial completo
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="/Prestamos" class="btn btn-outline-primary">Ver Prestamos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

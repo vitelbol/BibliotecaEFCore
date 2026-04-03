@@ -1,0 +1,19 @@
+﻿@model BibliotecaEFCore.Models.Usuario
+<h2>Editar Usuario</h2>
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ingresa el nombre del usuario" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Tarjeta</label>
+        <input asp-for="TarjetaBiblioteca.Codigo" class="form-control" placeholder="Ingresa el codigo de la tarjeta" />
+        <span asp-validation-for="TarjetaBiblioteca.Codigo" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/Usuarios">Volver</a>
+
+</form>

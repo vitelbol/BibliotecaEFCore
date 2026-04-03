@@ -1,0 +1,31 @@
+﻿@model BibliotecaEFCore.Models.Libro
+<h2>Editar Libro</h2>
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Titulo</label>
+        <input asp-for="Titulo" class="form-control" placeholder="Ingresa el nombre del libro" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Autor</label>
+        <select asp-for="AutorId" asp-items="ViewBag.AutorId" class="form-control"></select>
+        <span asp-validation-for="AutorId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Categorias</label>
+        <br />
+        @foreach (var cat in (List<BibliotecaEFCore.Models.Categoria>)ViewBag.Categorias)
+        {
+            <div>
+                <input type="checkbox" name="categoriaSeleccionadas" value="@cat.Id" @(Model.Categorias.Any(c => c.Id == cat.Id) ? "checked" :"") />
+                @cat.Nombre
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a class="btn btn-secondary" href="/Libros">Volver</a>
+</form>
+

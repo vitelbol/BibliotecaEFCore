@@ -1,0 +1,12 @@
+﻿@model BibliotecaEFCore.Models.Usuario
+<h2>Eliminar Usuario</h2>
+<p>¿Desea eliminar el usuario?</p>
+<div class="mb-3">
+    <strong>@Model.Nombre</strong>
+    Tarjeta: @Model.TarjetaBiblioteca?.Codigo
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-primary">Eliminar</button>
+    <a class="btn btn-secondary" href="/Usuarios">Volver</a>
+</form>

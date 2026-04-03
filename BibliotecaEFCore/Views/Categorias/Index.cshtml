@@ -1,0 +1,33 @@
+﻿@model IEnumerable<BibliotecaEFCore.Models.Categoria>
+<h2>Categorias</h2>
+<a class="btn btn-primary mb-3" href="/Categorias/Create">Crear Categoria</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var categoria in Model)
+            {
+                <tr>
+                    <td>@categoria.Id</td>
+                    <td>@categoria.Nombre</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Categorias/Edit/@categoria.Id">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="/Categorias/Delete/@categoria.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <td>No hay categorias</td>
+        }
+
+    </tbody>
+</table>

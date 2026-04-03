@@ -1,0 +1,35 @@
+﻿@model IEnumerable<BibliotecaEFCore.Models.Usuario>
+<h2>Usuarios</h2>
+<a class="btn btn-primary mb-3" href="/Usuarios/Create">Crear Usuarios</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Codigo Tarjeta</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.Id</td>
+                    <td>@usuario.Nombre</td>
+                    <td>@usuario.TarjetaBiblioteca?.Codigo</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Usuarios/Edit/@usuario.Id">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="/Usuarios/Delete/@usuario.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <td>No hay usuarios</td>
+        }
+
+    </tbody>
+</table>

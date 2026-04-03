@@ -1,0 +1,35 @@
+﻿@model IEnumerable<BibliotecaEFCore.Models.Libro>
+<h2>Libros</h2>
+<a class="btn btn-primary mb-3" href="/Libros/Create">Crear Libro</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var libro in Model)
+            {
+                <tr>
+                    <td>@libro.Id</td>
+                    <td>@libro.Titulo</td>
+                    <td>@libro.Autor?.Nombre</td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Libros/Edit/@libro.Id">Editar</a>
+                        <a class="btn btn-sm btn-danger" href="/Libros/Delete/@libro.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <td>No hay autores</td>
+        }
+
+    </tbody>
+</table>

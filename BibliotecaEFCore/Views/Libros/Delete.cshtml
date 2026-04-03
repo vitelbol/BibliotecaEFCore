@@ -1,0 +1,13 @@
+﻿@model BibliotecaEFCore.Models.Libro
+<h2>Eliminar Libro</h2>
+<p>¡Deseas eliminar este libro?</p>
+<div class="mb-3">
+    <strong>@Model.Titulo</strong>
+    <br />
+    Autor: @Model.Autor?.Nombre
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-primary">Eliminar</button>
+    <a class="btn btn-secondary" href="/Libros">Volver</a>
+</form>
